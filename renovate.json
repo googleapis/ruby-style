@@ -11,10 +11,11 @@
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
+    "updateNotScheduled": false,
     "schedule": [
-      "* * 4-5 * *"
+      "* 0-11 4 * *"
     ],
-    "rebaseWhen": "conflicted",
+    "rebaseWhen": "behind-base-branch",
     "prConcurrentLimit": 0
   },
   "packageRules": [
@@ -39,6 +40,16 @@
       ],
       "matchDatasources": [
         "ruby-version"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Manage Renovate tool constraints (constraints.ruby) manually",
+      "matchManagers": [
+        "renovate-config"
+      ],
+      "matchDepTypes": [
+        "tool-constraint"
       ],
       "enabled": false
     }
